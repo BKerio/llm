@@ -1,18 +1,21 @@
 <p align="center">
-  <a href="https://www.linkedin.com/in/analyticalrohit" style="text-decoration:none;">
+  <a href="https://briankerio.com">
+    <img src="../assets/brian_kerio_banner.png" alt="Brian Kerio" width="600">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://briankerio.com" style="text-decoration:none;">
+    <img src="https://img.shields.io/badge/Website-briankerio.com-%23000000.svg?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website">
+  </a>
+  <a href="https://linkedin.com/in/briankerio" style="text-decoration:none;">
     <img src="https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
   </a>
-  <a href="https://awesomeneuron.substack.com/" style="text-decoration:none;">
-    <img src="https://img.shields.io/badge/Substack-%23006f5c.svg?style=for-the-badge&logo=substack&logoColor=FF6719" alt="Substack">
-  </a>
-   <a href="https://x.com/_rohit_tiwari_" style="text-decoration:none;">
+  <a href="https://x.com/_briankerio" style="text-decoration:none;">
     <img src="https://img.shields.io/badge/X-%23000000.svg?style=for-the-badge&logo=X&logoColor=white" alt="X">
   </a>
-     <a href="https://www.youtube.com/@awesomeneuron?sub_confirmation=1" style="text-decoration:none;">
-    <img src="https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white" alt="Youtube">
-  </a>
-     <a href="https://topmate.io/analyticalrohit" style="text-decoration:none;">
-    <img src="https://raw.githubusercontent.com/analyticalrohit/analyticalrohit/refs/heads/main/assets/topmate_logo.png" alt="Topmate">
+  <a href="https://github.com/BKerio" style="text-decoration:none;">
+    <img src="https://img.shields.io/badge/GitHub-%23181717.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
   </a>
 </p>
 
@@ -30,7 +33,7 @@ This shows how a tokenizer can split a sentence into tokens. After tokenization,
 Here’s a simple visual showing tokenization:
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_tokenization.gif" >
   </a>
 </p>
@@ -42,7 +45,7 @@ Now we have a list of numbers, but these numbers alone don’t carry any meaning
 Token Embeddings are essentially numerical representations (vectors) of tokens basically a long list of numbers (a vector) that describes its characteristics.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_token_embedding.gif" >
   </a>
 </p>
@@ -61,7 +64,7 @@ This is solved with Positional Embeddings.
 Positional embeddings are another list of numbers (a vector) added to the token embeddings. These numbers are carefully designed to tell the LLM about the absolute or relative position of each token in the input sequence.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_position_embedding.gif" >
   </a>
 </p>
@@ -75,7 +78,7 @@ Self attention lets every token look at the other tokens in the sequence and bui
 GPT uses **causal** attention: a mask hides future tokens, so while reading "Every moment is" the model cannot peek at "a beginning".
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_self_attention.svg" >
   </a>
 </p>
@@ -85,7 +88,7 @@ GPT uses **causal** attention: a mask hides future tokens, so while reading "Eve
 One attention head learns one way of relating tokens. Multi-head attention runs several heads in parallel, each free to focus on a different kind of relationship (grammar, meaning, what "it" refers to), and combines their outputs. GPT-2 small uses 12 heads.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_multi_head_attention.svg" >
   </a>
 </p>
@@ -95,7 +98,7 @@ One attention head learns one way of relating tokens. Multi-head attention runs 
 After attention lets tokens exchange information, a small two-layer network processes **each token on its own**. It expands the vector to 4x its size, applies a GELU activation, and projects it back. These layers hold most of a GPT model's parameters.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_feedforward.svg" >
   </a>
 </p>
@@ -105,7 +108,7 @@ After attention lets tokens exchange information, a small two-layer network proc
 Deep networks suffer from vanishing gradients: the learning signal shrinks as it travels back through many layers. A residual (skip) connection adds a layer's input to its output, `x + layer(x)`, giving the gradient a direct path back and making deep stacks trainable.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_residual_connections.svg" >
   </a>
 </p>
@@ -115,7 +118,7 @@ Deep networks suffer from vanishing gradients: the learning signal shrinks as it
 Layer normalization rescales each token vector to mean 0 and variance 1, with a trainable scale and shift. It keeps values in a stable range as they flow through many layers. GPT applies it before attention, before the feed forward network, and once more at the end.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_layer_normalization.svg" >
   </a>
 </p>
@@ -125,7 +128,7 @@ Layer normalization rescales each token vector to mean 0 and variance 1, with a 
 A transformer block combines everything above: layer norm → masked multi-head attention → residual connection, then layer norm → feed forward → residual connection. GPT stacks this block N times (12 in GPT-2 small), then a final layer norm and a linear output head turn each token vector into scores (logits) over the whole vocabulary.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_transformer_block.svg" >
   </a>
 </p>
@@ -135,7 +138,7 @@ A transformer block combines everything above: layer norm → masked multi-head 
 To train, we need a number that says how wrong the predictions are. The targets are the input tokens shifted by one position. Cross entropy loss is the average of −log(probability the model gave to the correct next token): confident correct predictions give a loss near 0, confident wrong ones give a large loss.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_cross_entropy_loss.svg" >
   </a>
 </p>
@@ -145,7 +148,7 @@ To train, we need a number that says how wrong the predictions are. The targets 
 Training repeats four steps: forward pass, compute the loss, backpropagate gradients, update the weights. To generate text, the model predicts one token at a time and appends it to its input. **Greedy decoding** always picks the most likely token; **temperature** and **top-k sampling** trade predictability for variety.
 
 <p align="center">
-  <a href="https://awesomeneuron.substack.com/">
+  <a href="https://briankerio.com">
     <img src="../assets/llms_training_and_generation.svg" >
   </a>
 </p>
@@ -168,7 +171,6 @@ Dive into the hands-on examples for each LLM component using interactive Jupyter
 | Cross Entropy Loss          | [10_cross_entropy_loss.ipynb](./10_cross_entropy_loss.ipynb) |
 | Training and Generation     | [11_training_and_generation.ipynb](./11_training_and_generation.ipynb) |
 
-## Read the full breakdown
+## Credits
 
-- [A Visual Guide to LLMs (Part 1): Text to Numbers: Tokenization and Embeddings](https://awesomeneuron.substack.com/p/a-visual-guide-to-llms-part-1)
-- A Visual Guide to LLMs (Part 2): Inside the Transformer Architecture
+This project builds on [llms-from-scratch](https://github.com/analyticalrohit/llms-from-scratch) by Rohit Kumar Tiwari (MIT License), including the original tokenization and embedding notebooks and animations. His write-up [A Visual Guide to LLMs (Part 1)](https://awesomeneuron.substack.com/p/a-visual-guide-to-llms-part-1) is a good companion read.
