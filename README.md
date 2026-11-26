@@ -397,13 +397,6 @@ To generate text, the model predicts one token at a time and appends it to its i
   </a>
 </p>
 
-## Blog Post
-
-Read the full breakdown and insights in the accompanying blogs.
-
-- [A Visual Guide to LLMs (Part 1): Text to Numbers: Tokenization and Embeddings](https://awesomeneuron.substack.com/p/a-visual-guide-to-llms-part-1)
-- [A Visual Guide to LLMs (Part 2): Inside the Transformer Architecture](https://awesomeneuron.substack.com/p/a-visual-guide-to-llms-part-2)
-
 ## Contributing
 
 We welcome contributions! If you have improvements, new notebooks, or fixes to suggest:
