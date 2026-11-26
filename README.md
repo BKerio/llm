@@ -32,6 +32,7 @@ LLMs work by predicting one token at a time. LLMs generate text iteratively. Eac
 - [GPT Model](#gpt-model)
 - [Cross Entropy Loss](#cross-entropy-loss)
 - [Training and Generation](#training-and-generation)
+- [Quantization](#quantization)
 
 ## Code Notebook
 
@@ -50,6 +51,7 @@ Dive into the hands-on examples for each LLM component using interactive Jupyter
 | Transformer Block & GPT Model | [09_transformer_block.ipynb](./notebooks/09_transformer_block.ipynb) |
 | Cross Entropy Loss        | [10_cross_entropy_loss.ipynb](./notebooks/10_cross_entropy_loss.ipynb) |
 | Training and Generation   | [11_training_and_generation.ipynb](./notebooks/11_training_and_generation.ipynb) |
+| Quantization              | [12_quantization.ipynb](./notebooks/12_quantization.ipynb) |
 
 ## Install Dependencies
 ```
@@ -396,6 +398,22 @@ To generate text, the model predicts one token at a time and appends it to its i
     <img src="./assets/llms_training_and_generation.svg" width="80%">
   </a>
 </p>
+
+## Quantization
+
+A trained model stores every weight as a 32-bit float, which takes 4 bytes per parameter. Quantization stores the weights with fewer bits, such as 8-bit or 4-bit integers, plus a small scale factor to convert them back:
+
+$$\text{scale} = \frac{\max |w|}{127} \qquad q = \text{round}\left(\frac{w}{\text{scale}}\right) \qquad w \approx q \cdot \text{scale}$$
+
+The model becomes 4x (int8) to 8x (int4) smaller, and faster on hardware with low-precision support, at the cost of a small rounding error. Using more scales, one per row or per small group of weights, protects against outlier weights and keeps 4-bit models accurate.
+
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="./assets/llms_quantization.svg" width="80%">
+  </a>
+</p>
+
+This is how large LLMs run on a single GPU or a laptop, using tools such as llama.cpp (GGUF), GPTQ, AWQ and bitsandbytes.
 
 ## Contributing
 

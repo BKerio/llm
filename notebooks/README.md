@@ -153,6 +153,16 @@ Training repeats four steps: forward pass, compute the loss, backpropagate gradi
   </a>
 </p>
 
+### Quantization
+
+A trained model stores each weight as a 32-bit float (4 bytes). Quantization stores the weights with fewer bits, such as 8-bit or 4-bit integers, plus a scale factor: `w ≈ q × scale`. The model becomes 4x to 8x smaller, and faster on hardware with low-precision support, at the cost of a small rounding error. Using one scale per row or per small group of weights protects against outliers and keeps 4-bit models accurate.
+
+<p align="center">
+  <a href="https://briankerio.com">
+    <img src="../assets/llms_quantization.svg" >
+  </a>
+</p>
+
 ## Code
 
 Dive into the hands-on examples for each LLM component using interactive Jupyter notebooks.
@@ -170,6 +180,7 @@ Dive into the hands-on examples for each LLM component using interactive Jupyter
 | Transformer Block           | [09_transformer_block.ipynb](./09_transformer_block.ipynb) |
 | Cross Entropy Loss          | [10_cross_entropy_loss.ipynb](./10_cross_entropy_loss.ipynb) |
 | Training and Generation     | [11_training_and_generation.ipynb](./11_training_and_generation.ipynb) |
+| Quantization                | [12_quantization.ipynb](./12_quantization.ipynb) |
 
 ## Credits
 
