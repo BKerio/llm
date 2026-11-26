@@ -74,33 +74,81 @@ Self attention lets every token look at the other tokens in the sequence and bui
 
 GPT uses **causal** attention: a mask hides future tokens, so while reading "Every moment is" the model cannot peek at "a beginning".
 
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_self_attention.svg" >
+  </a>
+</p>
+
 ### Multi-Head Self Attention
 
 One attention head learns one way of relating tokens. Multi-head attention runs several heads in parallel, each free to focus on a different kind of relationship (grammar, meaning, what "it" refers to), and combines their outputs. GPT-2 small uses 12 heads.
+
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_multi_head_attention.svg" >
+  </a>
+</p>
 
 ### FeedForward Neural Networks
 
 After attention lets tokens exchange information, a small two-layer network processes **each token on its own**. It expands the vector to 4x its size, applies a GELU activation, and projects it back. These layers hold most of a GPT model's parameters.
 
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_feedforward.svg" >
+  </a>
+</p>
+
 ### Residual Connections
 
 Deep networks suffer from vanishing gradients: the learning signal shrinks as it travels back through many layers. A residual (skip) connection adds a layer's input to its output, `x + layer(x)`, giving the gradient a direct path back and making deep stacks trainable.
+
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_residual_connections.svg" >
+  </a>
+</p>
 
 ### Layer Normalization
 
 Layer normalization rescales each token vector to mean 0 and variance 1, with a trainable scale and shift. It keeps values in a stable range as they flow through many layers. GPT applies it before attention, before the feed forward network, and once more at the end.
 
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_layer_normalization.svg" >
+  </a>
+</p>
+
 ### Transformer Block
 
 A transformer block combines everything above: layer norm → masked multi-head attention → residual connection, then layer norm → feed forward → residual connection. GPT stacks this block N times (12 in GPT-2 small), then a final layer norm and a linear output head turn each token vector into scores (logits) over the whole vocabulary.
+
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_transformer_block.svg" >
+  </a>
+</p>
 
 ### Cross Entropy Loss
 
 To train, we need a number that says how wrong the predictions are. The targets are the input tokens shifted by one position. Cross entropy loss is the average of −log(probability the model gave to the correct next token): confident correct predictions give a loss near 0, confident wrong ones give a large loss.
 
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_cross_entropy_loss.svg" >
+  </a>
+</p>
+
 ### Training and Generation
 
 Training repeats four steps: forward pass, compute the loss, backpropagate gradients, update the weights. To generate text, the model predicts one token at a time and appends it to its input. **Greedy decoding** always picks the most likely token; **temperature** and **top-k sampling** trade predictability for variety.
+
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="../assets/llms_training_and_generation.svg" >
+  </a>
+</p>
 
 ## Code
 

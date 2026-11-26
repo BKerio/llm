@@ -36,6 +36,16 @@ Example: *Every moment is a beginning*
 
 LLMs work by predicting one word or token at a time. LLMs generate text iteratively. Each predicted word token is appended to the previous input to form the context for the next prediction.
 
+Inside the model, token and positional embeddings flow through a stack of transformer blocks:
+
+<p align="center">
+  <a href="https://awesomeneuron.substack.com/">
+    <img src="./assets/llms_transformer_block.svg" width="600">
+  </a>
+</p>
+
+The editable Excalidraw sources for all diagrams are in [assets/excalidraw/](./assets/excalidraw/). Open any `.excalidraw` file at [excalidraw.com](https://excalidraw.com/) to edit or re-export it.
+
 ## Contents
 
 - [Tokenization](./notebooks/README.md#tokenization)
